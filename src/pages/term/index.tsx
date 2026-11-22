@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Taro, { useDidShow, useRouter } from '@tarojs/taro'
 import { Text, View } from '@tarojs/components'
 import { CATS, UI } from '../../lib/i18n'
-import { BY_ID, CHILDREN } from '../../lib/data'
+import { BY_ID, CHILDREN, PARENTS } from '../../lib/data'
 import { playTerm } from '../../lib/audio'
 import { getLang, setLang as saveLang } from '../../lib/store'
 import { RealMedia } from '../../components/RealMedia'
@@ -28,7 +28,7 @@ export default function TermPage() {
     try { await playTerm(term.id, slow) } catch { Taro.showToast({ title: lang === 'zh' ? '音频加载失败' : 'Audio failed', icon: 'none' }) }
     setLoading(false)
   }
-  const parent = term.parent ? BY_ID.get(term.parent) : undefined
+  const parent = PARENTS.get(term.id)
   const kids = CHILDREN.get(term.id) ?? []
   const nameLine = lang === 'zh'
     ? `${term.name.zh} · ${UI.literal.zh}：${term.literal.zh}`
@@ -65,6 +65,10 @@ export default function TermPage() {
         </View>
 
         <RealMedia key={term.id} media={MEDIA[term.id]} lang={lang} />
+        {kids.length > 0 && (
+          <View className="block"><Text className="h2">{UI.variants[lang]}（{kids.length}）</Text>
+            <View className="list compact">{kids.map((t) => <Row key={t.id} t={t} lang={lang} />)}</View></View>
+        )}
 
         <View className="block"><Text className="h2">{UI.howTo[lang]}</Text><Text className="p">{term.description[lang]}</Text></View>
         {term.keyPoints[lang].length > 0 && (
@@ -88,10 +92,6 @@ export default function TermPage() {
             </>
           ) : <Text className="src">{UI.unchecked[lang]}</Text>}
         </View>
-        {kids.length > 0 && (
-          <View className="block"><Text className="h2">{UI.variants[lang]}（{kids.length}）</Text>
-            <View className="list compact">{kids.map((t) => <Row key={t.id} t={t} lang={lang} />)}</View></View>
-        )}
       </View>
       <Text className="foot">{UI.draft[lang]}</Text>
     </View>

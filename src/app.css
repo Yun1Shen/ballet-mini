@@ -24,6 +24,7 @@ page {
 .row-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .row-fr { font-family: var(--f-fr); font-style: italic; font-size: 38rpx; line-height: 1.25; }
 .row-sub { font-size: 26rpx; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-match { font-size: 26rpx; color: var(--accent); overflow-wrap: anywhere; }
 .row-meta { display: flex; align-items: center; gap: 10rpx; flex: none; }
 .badge { font-size: 22rpx; padding: 2rpx 16rpx; border-radius: 999rpx; background: var(--bg); color: var(--muted); white-space: nowrap; }
 .badge.anim { background: var(--accent-soft); color: var(--accent); }

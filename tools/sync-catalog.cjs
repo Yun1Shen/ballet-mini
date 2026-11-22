@@ -1,4 +1,4 @@
-const { writeFileSync, existsSync } = require('node:fs')
+const { copyFileSync, writeFileSync, existsSync } = require('node:fs')
 const { join, resolve } = require('node:path')
 const { createRequire } = require('node:module')
 
@@ -30,4 +30,5 @@ const media = Object.fromEntries(terms.map(({ id }) => {
   return [id, { video, photos }]
 }))
 writeFileSync(join(__dirname, '../src/data/public-catalog.json'), JSON.stringify({ terms, media }) + '\n')
+copyFileSync(join(web, 'src/catalog-groups.ts'), join(__dirname, '../src/lib/catalog-groups.ts'))
 console.log(`Synced ${terms.length} public terms from the web app.`)

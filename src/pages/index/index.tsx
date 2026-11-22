@@ -3,7 +3,7 @@ import { useDidShow } from '@tarojs/taro'
 import { Input, ScrollView, Text, View } from '@tarojs/components'
 import { CATS, UI } from '../../lib/i18n'
 import { search } from '../../lib/search'
-import { INDEX, TERMS } from '../../lib/data'
+import { INDEX, ROOTS, groupResults } from '../../lib/data'
 import { getLang, setLang as saveLang } from '../../lib/store'
 import type { Lang } from '../../lib/types'
 import { Row } from '../../components/Row'
@@ -18,10 +18,10 @@ export default function Index() {
 
   const switchLang = (l: Lang) => { saveLang(l); setLang(l) }
   const list = useMemo(() => {
-    const base = q.trim() ? search(INDEX, q) : TERMS
-    return base.filter((t) => (!cat || t.category === cat) && (!tier || t.tier === tier))
+    const base = groupResults(q.trim() ? search(INDEX, q) : ROOTS)
+    return base.filter(({ term }) => (!cat || term.category === cat) && (!tier || term.tier === tier))
   }, [q, cat, tier])
-  const cats = Object.keys(CATS).filter((c) => TERMS.some((t) => t.category === c))
+  const cats = Object.keys(CATS).filter((c) => ROOTS.some((t) => t.category === c))
 
   return (
     <View className="app">
@@ -44,7 +44,7 @@ export default function Index() {
       </ScrollView>
       <Text className="count-line">{list.length} {q.trim() ? UI.results[lang] : UI.terms[lang]}</Text>
       {list.length === 0 ? <Text className="empty">{UI.noResults[lang]}</Text> : (
-        <View className="list">{list.map((t) => <Row key={t.id} t={t} lang={lang} />)}</View>
+        <View className="list">{list.map(({ term, match }) => <Row key={term.id} t={term} match={match} lang={lang} />)}</View>
       )}
       <Text className="foot">{UI.draft[lang]}</Text>
     </View>
