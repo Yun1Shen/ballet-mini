@@ -1,0 +1,62 @@
+[
+  {
+    "root": "audio-a",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-b",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-c",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-d",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-e",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-fgh",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-jlmno",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-p",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-qr",
+    "pages": [
+      "pages/stub/index"
+    ]
+  },
+  {
+    "root": "audio-stv",
+    "pages": [
+      "pages/stub/index"
+    ]
+  }
+]

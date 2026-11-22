@@ -1,0 +1,37 @@
+/* Single light theme (WeChat forces light unless darkmode is declared). Pointe-satin accent on a cool off-white. */
+page {
+  --bg: #F7F6F9; --surface: #FFFFFF; --ink: #1E2130; --muted: #646779; --line: #E3E1EA;
+  --accent: #8C3F62; --accent-soft: #F3E6EC; --stage: #F1EFF4;
+  --f-fr: Georgia, "Times New Roman", "Songti SC", serif;
+  background: var(--bg); color: var(--ink); font-size: 30rpx; line-height: 1.7;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+.app { padding: 16rpx 32rpx 64rpx; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 8rpx 0 20rpx; }
+.brand { display: flex; align-items: baseline; gap: 16rpx; }
+.mark { font-family: var(--f-fr); font-style: italic; font-weight: 600; font-size: 48rpx; color: var(--accent); }
+.tag { font-size: 24rpx; letter-spacing: 2rpx; color: var(--muted); }
+.seg { display: inline-flex; border: 1rpx solid var(--line); border-radius: 999rpx; padding: 4rpx; background: var(--surface); }
+.seg > view { padding: 6rpx 24rpx; border-radius: 999rpx; font-size: 26rpx; color: var(--muted); }
+.seg > view.on { background: var(--accent); color: #fff; }
+.seg.small > view { padding: 4rpx 18rpx; font-size: 24rpx; }
+.chip { display: inline-block; border: 1rpx solid var(--line); background: var(--surface); border-radius: 999rpx; padding: 6rpx 24rpx; font-size: 26rpx; margin: 0 10rpx 10rpx 0; white-space: nowrap; }
+.chip.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.list { background: var(--surface); border: 1rpx solid var(--line); border-radius: 24rpx; overflow: hidden; }
+.list.compact { border-radius: 16rpx; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 20rpx; padding: 18rpx 28rpx; border-bottom: 1rpx solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.row-fr { font-family: var(--f-fr); font-style: italic; font-size: 38rpx; line-height: 1.25; }
+.row-sub { font-size: 26rpx; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-meta { display: flex; align-items: center; gap: 10rpx; flex: none; }
+.badge { font-size: 22rpx; padding: 2rpx 16rpx; border-radius: 999rpx; background: var(--bg); color: var(--muted); white-space: nowrap; }
+.badge.anim { background: var(--accent-soft); color: var(--accent); }
+.badge.warn { background: #F7EEDD; color: #8A5A0E; }
+.tier { display: inline-flex; justify-content: center; align-items: center; width: 44rpx; height: 44rpx; border-radius: 10rpx; font-size: 22rpx; font-weight: 700; }
+.tA { background: var(--accent); color: #fff; }
+.tB { background: var(--accent-soft); color: var(--accent); }
+.tC { background: var(--bg); color: var(--muted); border: 1rpx solid var(--line); }
+.foot { display: block; margin-top: 32rpx; font-size: 22rpx; color: var(--muted); text-align: center; }
+.muted { color: var(--muted); }
+.lbl { font-size: 22rpx; letter-spacing: 1rpx; color: var(--muted); margin-right: 12rpx; }
