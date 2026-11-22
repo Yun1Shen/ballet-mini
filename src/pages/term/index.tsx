@@ -80,7 +80,7 @@ export default function TermPage() {
           <Text className="h2">{UI.sourcesLbl[lang]}</Text>
           {term.sources ? (
             <>
-              <Text className="src">{UI.bookSrc[lang]} {term.sources.book}</Text>
+              {term.sources.book && <Text className="src">{UI.bookSrc[lang]} {term.sources.book}</Text>}
               {term.sources.other?.map((x) => <Text key={x} className="src">{x}</Text>)}
               {term.sources.web.map((u) => (
                 <Text key={u} className="src link" onClick={() => Taro.setClipboardData({ data: u })}>{u.replace(/^https?:\/\/(www\.)?/, '')}</Text>
