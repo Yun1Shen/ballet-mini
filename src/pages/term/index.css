@@ -1,9 +1,24 @@
 .card { background: var(--surface); border: 1rpx solid var(--line); border-radius: 28rpx; padding: 36rpx 32rpx 16rpx; }
 .parent { display: block; font-size: 26rpx; color: var(--accent); margin-bottom: 4rpx; }
+.term-heading { display: flex; align-items: flex-start; gap: 16rpx; }
+.term-heading .fr { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .fr { display: block; font-family: var(--f-fr); font-style: italic; font-weight: 600; font-size: 76rpx; line-height: 1.05; }
+.fr.chinese-term { font-family: inherit; font-style: normal; }
 .name { display: block; margin: 12rpx 0 16rpx; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 14rpx; margin: 0 0 24rpx; }
 .tagtxt { font-size: 24rpx; color: var(--muted); }
+.share-term {
+  flex: none;
+  margin: 0;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 26rpx;
+  line-height: 80rpx;
+  white-space: nowrap;
+}
+.share-term::after { border: 0; }
 .say { padding: 22rpx 26rpx; background: var(--bg); border-radius: 20rpx; }
 .audio { display: flex; flex-wrap: wrap; align-items: center; gap: 12rpx; margin-bottom: 12rpx; }
 .audio .chip { margin: 0; }
@@ -44,3 +59,5 @@
 .real-photo { display: block; width: 100%; }
 .media-caption { display: block; margin: 8px 0; color: var(--muted); font-size: 24px; }
 .media-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.media-rights { margin-top: 20rpx; padding-top: 16rpx; border-top: 1rpx solid var(--line); color: var(--muted); font-size: 24rpx; line-height: 1.5; }
+.media-rights-title { display: block; margin-bottom: 4rpx; color: var(--ink); font-weight: 600; }

@@ -25,4 +25,5 @@ export interface Term {
   bookPage: number
   sources?: { book: string; web: string[]; other?: string[] }
   audioLang: 'fr' | 'en' | 'it'
+  audioId?: string
 }

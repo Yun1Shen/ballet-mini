@@ -1,13 +1,13 @@
-import subpackages from './subpackages.json'
-
 export default defineAppConfig({
-  pages: ['pages/index/index', 'pages/term/index'],
-  subpackages,
+  pages: ['pages/index/index'],
+  subPackages: [
+    { root: 'pages/term', pages: ['index'] },
+  ],
   window: {
     backgroundTextStyle: 'dark',
     backgroundColor: '#F7F6F9',
     navigationBarBackgroundColor: '#F7F6F9',
-    navigationBarTitleText: 'Lexique',
+    navigationBarTitleText: '芭蕾术语',
     navigationBarTextStyle: 'black',
   },
 })

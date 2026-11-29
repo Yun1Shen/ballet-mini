@@ -8,9 +8,17 @@ page {
 }
 .app { padding: 16rpx 32rpx 64rpx; }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 8rpx 0 20rpx; }
-.brand { display: flex; align-items: baseline; gap: 16rpx; }
-.mark { font-family: var(--f-fr); font-style: italic; font-weight: 600; font-size: 48rpx; color: var(--accent); }
-.tag { font-size: 24rpx; letter-spacing: 2rpx; color: var(--muted); }
+.brand { display: flex; align-items: center; gap: 16rpx; }
+.mark {
+  display: block;
+  width: 84rpx;
+  height: 84rpx;
+  flex: none;
+  background-color: var(--accent);
+  -webkit-mask: url('./assets/ballet-dancer.png') center / contain no-repeat;
+  mask: url('./assets/ballet-dancer.png') center / contain no-repeat;
+}
+.tag { font-weight: 600; color: var(--accent); font-size: 34rpx; }
 .seg { display: inline-flex; border: 1rpx solid var(--line); border-radius: 999rpx; padding: 4rpx; background: var(--surface); }
 .seg > view { padding: 6rpx 24rpx; border-radius: 999rpx; font-size: 26rpx; color: var(--muted); }
 .seg > view.on { background: var(--accent); color: #fff; }
@@ -23,6 +31,7 @@ page {
 .row:last-child { border-bottom: 0; }
 .row-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .row-fr { font-family: var(--f-fr); font-style: italic; font-size: 38rpx; line-height: 1.25; }
+.row-fr.chinese-term { font-family: inherit; font-style: normal; }
 .row-sub { font-size: 26rpx; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-match { font-size: 26rpx; color: var(--accent); overflow-wrap: anywhere; }
 .row-meta { display: flex; align-items: center; gap: 10rpx; flex: none; }

@@ -4,17 +4,21 @@ import devConfig from './dev'
 import prodConfig from './prod'
 import catalog from '../src/data/public-catalog.json'
 import { subpackages } from './packs'
+import { compactAudio } from './compact-audio'
 
-const pronunciationAssets = catalog.terms.flatMap(({ id }) => {
+const pronunciationIds = new Set(catalog.terms.map(term => ('audioId' in term ? term.audioId : term.id) ?? term.id))
+const pronunciationAssets = [...pronunciationIds].flatMap(id => {
   const pack = subpackages.find(({ root }) => root.slice('audio-'.length).includes(id[0]))?.root ?? 'audio-a'
   return [`${id}.m4a`, `${id}_slow.m4a`].map(file => ({
     from: `audio-packs/${pack}/audio/${file}`,
-    to: `dist/${pack}/audio/${file}`,
+    to: `dist/pages/term/audio/${file}`,
+    transform: compactAudio,
   }))
 })
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'webpack5'>(async (merge) => {
+  const cloudMediaEnv = process.env.TARO_ENV === 'weapp' ? process.env.TARO_APP_CLOUDBASE_ENV?.trim() || '' : ''
   const baseConfig: UserConfigExport<'webpack5'> = {
     projectName: 'ballet-mini',
     date: '2026-10-23',
@@ -30,6 +34,7 @@ export default defineConfig<'webpack5'>(async (merge) => {
     plugins: [],
     defineConstants: {
       __LEXIQUE_MEDIA_ORIGIN__: JSON.stringify(process.env.LEXIQUE_MEDIA_ORIGIN || 'https://ballet-lexique-sy-20261114.shenyun06180818.chatgpt.site'),
+      __LEXIQUE_CLOUDBASE_ENV__: JSON.stringify(cloudMediaEnv),
     },
     copy: {
       patterns: pronunciationAssets,

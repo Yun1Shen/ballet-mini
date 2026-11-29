@@ -18,10 +18,10 @@ const dice = (a: string, b: string) => {
   return (2 * n) / (A.size + B.size)
 }
 
-interface Indexed { t: Term; fr: string; snd: string; other: string; names: string[] }
+interface Indexed { t: Term; fr: string; id: string; snd: string; other: string; names: string[] }
 export function buildIndex(terms: Term[]): Indexed[] {
   return terms.map((t) => ({
-    t, fr: norm(t.fr), snd: sound(t.fr),
+    t, fr: norm(t.fr), id: norm(t.id), snd: sound(t.fr),
     other: ' ' + norm([t.name.zh, t.name.en, t.literal.zh, t.literal.en, t.id].join(' ')),
     names: t.name.zh.split(/[\/、，,（）()]/).map(norm).filter(Boolean),
   }))
@@ -35,6 +35,7 @@ export function search(index: Indexed[], q: string): Term[] {
   for (const x of index) {
     let s = 0
     if (x.fr === nq) s = 100
+    else if (x.id === nq) s = 98
     else if (x.fr.startsWith(nq)) s = 80 - x.fr.length / 10
     else if (x.fr.includes(nq)) s = 60 - x.fr.length / 10
     else if (x.names.includes(nq)) s = 95

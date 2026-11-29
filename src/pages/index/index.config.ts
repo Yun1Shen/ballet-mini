@@ -1,3 +1,3 @@
 export default definePageConfig({
-  navigationBarTitleText: 'Lexique 芭蕾术语',
+  navigationBarTitleText: '芭蕾术语',
 })
